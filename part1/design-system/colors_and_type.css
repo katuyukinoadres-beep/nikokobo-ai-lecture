@@ -1,0 +1,586 @@
+/* =========================================================================
+   NiKoKobo - Layer B / NiKoKobo Series
+   colors_and_type.css
+
+   The only stylesheet that defines color and type tokens. Per-slide
+   stylesheets reference these variables; nothing else may invent values.
+
+   ============================================================
+   MODE POLICY (locked April 2026)
+   ============================================================
+   The brand is DARK ONLY. The system has exactly one mode: dark.
+   - Default = dark. Always. There is no auto-switch.
+   - [data-mode="light"] is preserved for explicit, manual override only
+     (e.g. a one-off print-to-paper export). It MUST NOT be selected by
+     AI, by media query, by time of day, by the OS, or by anything else.
+     If you don't know whether to use light, the answer is "no".
+   - prefers-color-scheme is intentionally ignored.
+   ========================================================================= */
+
+/* ---- Webfonts (self-hosted) --------------------------------------------
+   System fonts come first so 日本語 looks correct on every machine.
+   Inter is included for Latin numerals and ALLCAPS chrome. Noto Sans JP
+   is the fallback for browsers without a system Japanese face.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/InterVariable.woff2') format('woff2-variations'),
+       url('fonts/InterVariable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/InterVariable-Italic.woff2') format('woff2-variations'),
+       url('fonts/InterVariable-Italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/NotoSansJP-VariableFont_wght.ttf') format('truetype-variations'),
+       url('fonts/NotoSansJP-VariableFont_wght.ttf') format('truetype');
+}
+
+/* ---- Reset (light) ----------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+/* =========================================================================
+   COLOR TOKENS - NiKoKobo brand lock (dark only)
+   ========================================================================= */
+
+:root,
+[data-mode="dark"] {
+  /* surface */
+  --bg:           #1a1a2e;        /* 濃紺 - NiKoKobo brand surface */
+  --bg-elev:      #20203a;        /* one step up for cards/code blocks */
+  --fg:           #fafafa;        /* primary text */
+  --fg-sub:       #b8b8c8;        /* secondary text - meets AA on --bg */
+  --fg-mute:      #7a7a8c;        /* tertiary, captions, footer chrome */
+  --ghost:        #232340;        /* big ghost numerals, decoration */
+
+  /* accents (3 - locked) */
+  --accent:       #00d2ff;        /* primary blue - structural accent */
+  --accent-glow:  rgba(0, 210, 255, 0.45);
+  --positive:     #00ffb0;        /* green - success / highlight */
+  --warn:         #ffd93d;        /* yellow - attention / current marker */
+
+  /* hairlines */
+  --rule:         #2a2a44;        /* default hairline */
+  --rule-strong:  #3a3a55;        /* table dividers, callout edges */
+  --badge-border: #3a3a55;
+
+  --mode-label:   "DARK";
+}
+
+/* Light mode (manual escape hatch only - not part of the brand). */
+[data-mode="light"] {
+  --bg:           #fafafa;
+  --bg-elev:      #f0f0f5;
+  --fg:           #0a0a14;
+  --fg-sub:       #45455a;
+  --fg-mute:      #707080;
+  --ghost:        #e5e5ec;
+  --accent:       #0066cc;
+  --accent-glow:  rgba(0, 102, 204, 0.30);
+  --positive:     #008f5a;
+  --warn:         #b88600;
+  --rule:         #d8d8e0;
+  --rule-strong:  #b8b8c4;
+  --badge-border: #c4c4cc;
+  --mode-label:   "LIGHT";
+}
+
+/* =========================================================================
+   TYPE TOKENS
+   ========================================================================= */
+
+:root {
+  /* families - JP system stack first so native rendering wins on Mac/Win */
+  --font-jp:    'Yu Gothic UI', 'YuGothic', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+                'Noto Sans JP', sans-serif;
+  --font-latin: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-stack: var(--font-jp), var(--font-latin);
+
+  /* roles - sizes are the *base* (1920x1080 canvas); deck-stage handles scale */
+  --hero-size:        160px;
+  --hero-weight:      900;
+  --hero-tracking:    -0.045em;
+  --hero-leading:     1.1;
+
+  --stat-size:        240px;
+  --stat-weight:      900;
+  --stat-tracking:    -0.04em;
+
+  --heading-size:     72px;     /* min 56px enforced */
+  --heading-weight:   800;
+  --heading-tracking: -0.03em;
+  --heading-leading:  1.2;
+
+  --lead-size:        36px;     /* min 32px enforced */
+  --lead-weight:      500;
+  --lead-leading:     1.55;
+
+  --body-size:        28px;     /* min 28px enforced */
+  --body-weight:      400;
+  --body-leading:     1.7;
+
+  --sub-size:         22px;     /* labels, captions */
+  --sub-weight:       500;
+  --sub-leading:      1.5;
+
+  --kicker-size:      18px;
+  --kicker-weight:    500;
+  --kicker-tracking:  0.18em;
+
+  /* layout */
+  --pad-x:            120px;
+  --pad-y:            64px;
+
+  /* SPACING PRIMITIVE - line/border to text minimums (locked) */
+  --rule-gap:         16px;     /* min margin between any border-* and adjacent text */
+  --rule-baseline:    12px;     /* min from rule to text baseline */
+
+  /* canvas */
+  --canvas-w:         1920px;
+  --canvas-h:         1080px;
+}
+
+/* =========================================================================
+   SEMANTIC TYPOGRAPHY
+   ========================================================================= */
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-stack);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.hero {
+  font-size: var(--hero-size);
+  font-weight: var(--hero-weight);
+  letter-spacing: var(--hero-tracking);
+  line-height: var(--hero-leading);
+  color: var(--fg);
+  /* JP-aware wrapping: never break inside a kanji compound, prefer
+     particle/punctuation breakpoints, balance line lengths visually. */
+  word-break: keep-all;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.hero .accent { color: var(--accent); }
+.hero .arrow  { color: var(--accent); font-weight: 300; }
+.hero em      { font-style: italic; color: var(--accent); font-weight: 900; }
+
+.stat {
+  font-size: var(--stat-size);
+  font-weight: var(--stat-weight);
+  letter-spacing: var(--stat-tracking);
+  line-height: 1;
+  color: var(--accent);
+  position: relative;
+}
+
+.heading {
+  font-size: var(--heading-size);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: var(--heading-leading);
+  color: var(--fg);
+  word-break: keep-all;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.heading .accent   { color: var(--accent); }
+.heading .positive { color: var(--positive); }
+.heading .warn     { color: var(--warn); }
+
+.lead {
+  font-size: var(--lead-size);
+  font-weight: var(--lead-weight);
+  line-height: var(--lead-leading);
+  color: var(--fg);
+  word-break: keep-all;
+  line-break: strict;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.body {
+  font-size: var(--body-size);
+  font-weight: var(--body-weight);
+  line-height: var(--body-leading);
+  color: var(--fg-sub);
+}
+
+.sub {
+  font-size: var(--sub-size);
+  font-weight: var(--sub-weight);
+  line-height: var(--sub-leading);
+  color: var(--fg-sub);
+}
+
+.kicker,
+.numeral-mono {
+  font-size: var(--kicker-size);
+  font-weight: var(--kicker-weight);
+  letter-spacing: var(--kicker-tracking);
+  text-transform: uppercase;
+  color: var(--accent);
+  font-family: var(--font-latin);
+}
+.kicker--muted    { color: var(--fg-mute); }
+.kicker--positive { color: var(--positive); }
+.kicker--warn     { color: var(--warn); }
+
+.numeral-mono { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* =========================================================================
+   SPACING PRIMITIVE - prevents line/border vs text overlap
+   Any element with a border on a side automatically gets at least
+   --rule-gap (16px) of padding on that side. Templates may increase but
+   never decrease.
+   ========================================================================= */
+
+[class*="bordered"],
+.has-rule,
+.bordered-top    { padding-top:    max(var(--rule-gap), 16px); }
+.bordered-bottom { padding-bottom: max(var(--rule-gap), 16px); }
+.bordered-left   { padding-left:   max(var(--rule-gap), 16px); }
+.bordered-right  { padding-right:  max(var(--rule-gap), 16px); }
+
+/* Generic table/list rules - always honor the min gap */
+table.brand-table { border-collapse: collapse; width: 100%; }
+table.brand-table th,
+table.brand-table td {
+  padding: var(--rule-gap) 24px;       /* 16px min above/below the rule */
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+table.brand-table th { color: var(--fg-mute); font-weight: 500; }
+
+/* Bullet list - margin claim ensures no marker collision */
+ul.bullets,
+ol.bullets {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+ul.bullets > li,
+ol.bullets > li {
+  position: relative;
+  padding-left: 40px;          /* room for marker - never less */
+  margin-bottom: 20px;
+  line-height: var(--body-leading);
+}
+ul.bullets > li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.6em;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+ol.bullets { counter-reset: brandlist; }
+ol.bullets > li {
+  counter-increment: brandlist;
+  padding-left: 56px;
+}
+ol.bullets > li::before {
+  content: counter(brandlist, decimal-leading-zero);
+  position: absolute;
+  left: 0; top: 0;
+  font-family: var(--font-latin);
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* -------------------------------------------------------------------------
+   Divider rows inside a list — single-glyph lines like ↓ → ↑ ⇄ that act
+   as visual connectors between groups of list items. They must NOT show
+   the bullet/number AND must not honor the marker indent.
+
+   Two opt-in mechanisms (use whichever fits the data model):
+     <li class="divider">↓</li>
+     <li data-glyph-only="true">↓</li>
+
+   Scoped to ANY ul/ol that uses .bullets, plus the generic .col-list and
+   .lead-list patterns used by consumer decks (Niko講座 etc) so the rule
+   lands without each consumer redeclaring it.
+   ------------------------------------------------------------------------- */
+ul.bullets > li.divider, ol.bullets > li.divider,
+ul.bullets > li[data-glyph-only="true"], ol.bullets > li[data-glyph-only="true"],
+.col-list li.divider, .col-list li[data-glyph-only="true"],
+.lead-list li.divider, .lead-list li[data-glyph-only="true"] {
+  list-style: none;
+  padding-left: 0;
+  text-align: center;
+  font-size: 32px;
+  color: var(--fg-mute);
+  margin: 8px 0;
+  counter-increment: none;
+}
+ul.bullets > li.divider::before, ol.bullets > li.divider::before,
+ul.bullets > li[data-glyph-only="true"]::before,
+ol.bullets > li[data-glyph-only="true"]::before,
+.col-list li.divider::before, .col-list li[data-glyph-only="true"]::before,
+.lead-list li.divider::before, .lead-list li[data-glyph-only="true"]::before {
+  content: none;
+}
+
+/* Quiet list variant — no bullets, no marker indent. Use when a list
+   should read as breath/rhythm rather than enumeration (e.g. closing
+   slides, pull quotes). */
+ul.bullets--quiet > li, ol.bullets--quiet > li,
+.lead-list--quiet .item, .lead-list.quiet .item {
+  padding-left: 0;
+}
+ul.bullets--quiet > li::before,
+ol.bullets--quiet > li::before,
+.lead-list--quiet .item::before,
+.lead-list.quiet .item::before { content: none; }
+
+/* -------------------------------------------------------------------------
+   Closing-hero descender clearance.
+   Hero base line-height is 1.1 (tight, to amplify the wordmark). Closing
+   slides typically end with italic English at 128 px+, where the italic
+   "g/y/p" descenders kiss the next line's ascenders. Bump to 1.2 there.
+   Use either .hero--closing OR rely on .slide--closing .hero, .slide--cover.closing .hero, etc.
+   ------------------------------------------------------------------------- */
+.hero--closing,
+.slide--closing .hero,
+.slide.is-closing .hero {
+  line-height: 1.2;
+}
+
+/* Divider rows inside a list (arrow/glyph-only lines like ↓ → ↑ ⇄).
+   Use either <li class="divider"> (explicit) or <li data-glyph-only="true">
+   (data-driven). Both suppress the bullet/number AND the marker indent. */
+ul.bullets > li.divider,
+ol.bullets > li.divider,
+ul.bullets > li[data-glyph-only="true"],
+ol.bullets > li[data-glyph-only="true"] {
+  list-style: none;
+  padding-left: 0;
+  text-align: center;
+  font-size: 32px;
+  color: var(--fg-mute);
+  margin: 8px 0;
+  counter-increment: none;
+}
+ul.bullets > li.divider::before,
+ol.bullets > li.divider::before,
+ul.bullets > li[data-glyph-only="true"]::before,
+ol.bullets > li[data-glyph-only="true"]::before {
+  content: none;
+}
+
+/* Quiet list — no bullets, no indent. For closing-style "list as breath" copy
+   where the design wants vertical rhythm only. */
+ul.bullets--quiet > li,
+ol.bullets--quiet > li {
+  padding-left: 0;
+}
+ul.bullets--quiet > li::before,
+ol.bullets--quiet > li::before { content: none; }
+
+/* Closing-hero modifier — italic descenders at large sizes need extra
+   leading. Use this when a hero ends a deck with italic emphasis. */
+.hero--closing {
+  line-height: 1.2;
+}
+
+/* Section divider rule - always sits in its own row, never under text */
+.section-rule {
+  height: 1px;
+  background: var(--rule);
+  margin: var(--rule-gap) 0;     /* 16px clear top + bottom */
+}
+
+/* Code / VSCode-style block */
+.code-block {
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 32px 40px;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 22px;
+  line-height: 1.6;
+  color: var(--fg);
+}
+
+/* Chat bubble */
+.chat-bubble {
+  display: inline-block;
+  max-width: 78%;
+  padding: 24px 32px;            /* 24px > 16px min */
+  border-radius: 24px;
+  border: 1px solid var(--rule);
+  background: var(--bg-elev);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  color: var(--fg);
+}
+.chat-bubble--accent {
+  background: rgba(0, 210, 255, 0.08);
+  border-color: rgba(0, 210, 255, 0.35);
+}
+
+/* Callout */
+.callout {
+  border: 1px solid var(--rule-strong);
+  border-radius: 16px;
+  padding: 32px 40px;             /* 32px > 16px min */
+  background: var(--bg-elev);
+}
+.callout--positive { border-color: rgba(0, 255, 176, 0.45); }
+.callout--warn     { border-color: rgba(255, 217, 61, 0.55); }
+
+/* =========================================================================
+   CHROME PRIMITIVES
+   ========================================================================= */
+
+.brand-dot {
+  position: absolute;
+  top: 48px;
+  left: 120px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-dot__glyph {
+  position: relative;
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+}
+.brand-dot__glyph::before,
+.brand-dot__glyph::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.brand-dot__glyph::before {
+  width: 28px; height: 28px;
+  background: var(--accent);
+  opacity: 0.25;
+}
+.brand-dot__glyph::after {
+  width: 12px; height: 12px;
+  background: var(--accent);
+  opacity: 1;
+}
+.brand-dot__label {
+  font-family: var(--font-latin);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--fg);
+  text-transform: uppercase;
+}
+
+.slide-meta {
+  position: absolute;
+  top: 48px;
+  right: 120px;
+  font-family: var(--font-latin);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--fg);
+  text-transform: uppercase;
+}
+.slide-meta .sep { color: var(--fg-sub); margin: 0 0.5em; }
+
+.footer-rule {
+  position: absolute;
+  left: 120px;
+  right: 240px;
+  bottom: 48px;
+  height: 1px;
+  background: var(--rule);
+}
+
+.footer-label {
+  position: absolute;
+  left: 120px;
+  bottom: 30px;
+  font-family: var(--font-latin);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--fg-sub);
+  text-transform: uppercase;
+}
+
+/* Auto-applied bottom-right NiKoKobo logo - every slide gets one */
+.brand-mark-br {
+  position: absolute;
+  right: 80px;
+  bottom: 48px;
+  height: 36px;
+  opacity: 0.85;
+  pointer-events: none;
+  user-select: none;
+}
+.brand-mark-br img { height: 100%; width: auto; display: block; }
+
+.badge {
+  position: absolute;
+  right: 120px;
+  bottom: 24px;
+  padding: 8px 18px;
+  border: 1px solid var(--badge-border);
+  border-radius: 999px;
+  color: var(--fg);
+  background: transparent;
+  font-family: var(--font-latin);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.ghost-numeral {
+  position: absolute;
+  right: 80px;
+  bottom: 96px;
+  font-family: var(--font-latin);
+  font-weight: 900;
+  font-size: 900px;
+  line-height: 0.85;
+  letter-spacing: -0.08em;
+  color: var(--ghost);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================================================================
+   UTILITIES
+   ========================================================================= */
+.jp     { font-family: var(--font-jp); }
+.latin  { font-family: var(--font-latin); }
+.center-x { left: 50%; transform: translateX(-50%); }
+
+.text-fg       { color: var(--fg); }
+.text-sub      { color: var(--fg-sub); }
+.text-mute     { color: var(--fg-mute); }
+.text-accent   { color: var(--accent); }
+.text-positive { color: var(--positive); }
+.text-warn     { color: var(--warn); }
